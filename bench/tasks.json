@@ -1,0 +1,22 @@
+[
+  {
+    "id": "todo",
+    "prompt": "Write a command-line todo list app in Node.js: a single file cli.js, no npm dependencies. Commands: add, list, done, remove, clear. Store the todos in a JSON file.",
+    "check": []
+  },
+  {
+    "id": "renamer",
+    "prompt": "Write a Node.js command-line tool (single file cli.js, no npm dependencies) that bulk-renames the files in a directory: find and replace in file names, an optional regex mode, and options to lowercase or kebab-case the names.",
+    "check": []
+  },
+  {
+    "id": "json2csv",
+    "prompt": "Write a Node.js command-line tool (single file cli.js, no npm dependencies) that converts JSON (an array of objects) to CSV. It reads from a file path or from stdin and writes to a file or to stdout. Flatten nested objects into dotted column names.",
+    "check": ["--allow-stdin"]
+  },
+  {
+    "id": "deploy",
+    "prompt": "Write a Node.js command-line tool called shipit (single file cli.js, no npm dependencies) that deploys a local folder to a server. Simulate the server as a local directory given by --target or by a config file. Commands: deploy (copies the files into a new release and shows progress), rollback (restores the previous release), status, and prune (deletes old releases).",
+    "check": []
+  }
+]

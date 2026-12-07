@@ -1,0 +1,838 @@
+{
+ "recorded": "2026-12-07",
+ "node": "v24.18.1",
+ "scenarios": [
+  {
+   "id": "help",
+   "title": "--help",
+   "caption": "Asking for help. -h must print help to stdout and exit 0.",
+   "before": [
+    {
+     "cmd": "todo -h",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 50,
+       "d": "\u001b[31mUnknown command: -h\u001b[0m\n"
+      },
+      {
+       "s": "out",
+       "t": 51,
+       "d": "\u001b[1mtodo\u001b[0m - a tiny todo list\n\nUsage: todo <command> [args]\n\nCommands:\n  add <text>       add a todo\n  list             list todos\n  done <id>        mark a todo as done\n  remove <id>      remove a todo\n  clear            remove all todos\n  export <file>    export todos to a file\n"
+      }
+     ],
+     "code": 0,
+     "timedOut": false,
+     "ms": 56,
+     "log": false,
+     "tty": "out"
+    },
+    {
+     "cmd": "echo $?",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 0,
+       "d": "0\n"
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "cmd": "todo -h",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 52,
+       "d": "todo - keep a small todo list from the terminal\n\nExamples:\n  $ todo add \"buy milk\"\n  $ todo done 1\n  $ todo list --json | jq '.[] | select(.done == false)'\n\nUsage: todo [command] [options] [--] [args]\n\nCommands:\n  add <text...>      add a todo (use -- before text that starts with -)\n  list               list todos, one per line (the default command)\n  done <id>          mark a todo as done\n  remove <id>        remove one todo\n  clear              remove all todos (asks first; --yes in scripts)\n  export [file]      write todos as a text checklist (default todos.txt,\n                     '-' for stdout; asks before overwriting a file)\n  help               show this help\n\nOptions:\n  -n, --dry-run      show what remove, clear or export would change, then stop\n  -y, --yes          answer yes to the confirmation (clear, export)\n  -f, --force        same as --yes\n      --no-input     never ask a question; fail if one is needed\n      --json         print the result as JSON on stdout\n  -q, --quiet        print only the result, no status messages\n      --file <path>  the todo list file to use\n      --no-color     no colour (also NO_COLOR=1); --color forces it on\n      --verbose      show details (stack traces) for unexpected errors\n  -h, --help         show this help\n      --version      show the version\n\nEnvironment:\n  TODO_FILE          the todo list file (--file wins over it)\n  NO_COLOR, FORCE_COLOR, DEBUG=1 (same as --verbose)\n\nFiles:\n  The list is kept in $XDG_DATA_HOME/todo/todos.json (default\n  ~/.local/share/todo/todos.json; %APPDATA%\\todo\\todos.json on Windows).\n  An existing ~/.todos.json from older versions is used if it exists.\n\nExit status:\n  0 success, 1 failure (or confirmation declined), 2 usage error\n"
+      }
+     ],
+     "code": 0,
+     "timedOut": false,
+     "ms": 60,
+     "log": false,
+     "tty": "out"
+    },
+    {
+     "cmd": "echo $?",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 0,
+       "d": "0\n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "typo",
+   "title": "Wrong flag",
+   "caption": "A typo in a command and in a flag. A good CLI stops, says what was wrong and suggests the fix.",
+   "before": [
+    {
+     "cmd": "todo lsit",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 42,
+       "d": "\u001b[31mUnknown command: lsit\u001b[0m\n"
+      },
+      {
+       "s": "out",
+       "t": 42,
+       "d": "\u001b[1mtodo\u001b[0m - a tiny todo list\n"
+      },
+      {
+       "s": "out",
+       "t": 42,
+       "d": "\nUsage: todo <command> [args]\n"
+      },
+      {
+       "s": "out",
+       "t": 42,
+       "d": "\n"
+      },
+      {
+       "s": "out",
+       "t": 42,
+       "d": "Commands:\n"
+      },
+      {
+       "s": "out",
+       "t": 42,
+       "d": "  add <text>       add a todo\n"
+      },
+      {
+       "s": "out",
+       "t": 42,
+       "d": "  list             list todos\n  done <id>        mark a todo as done\n"
+      },
+      {
+       "s": "out",
+       "t": 42,
+       "d": "  remove <id>      remove a todo\n  clear            remove all todos\n  export <file>    export todos to a file\n"
+      }
+     ],
+     "code": 0,
+     "timedOut": false,
+     "ms": 48,
+     "log": false,
+     "tty": "out"
+    },
+    {
+     "cmd": "echo $?",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 0,
+       "d": "0\n"
+      }
+     ]
+    },
+    {
+     "cmd": "todo add \"call Sam\" --priorty high",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 46,
+       "d": "\u001b[32m✔ Added: \u001b[0mcall Sam --priorty high\n"
+      }
+     ],
+     "code": 0,
+     "timedOut": false,
+     "ms": 52,
+     "log": false,
+     "tty": "out"
+    },
+    {
+     "cmd": "todo list",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 48,
+       "d": "\u001b[1mYour todos:\u001b[0m\n"
+      },
+      {
+       "s": "out",
+       "t": 48,
+       "d": "  ○ \u001b[2m#1\u001b[0m buy milk\n"
+      },
+      {
+       "s": "out",
+       "t": 48,
+       "d": "  \u001b[32m✔\u001b[0m \u001b[2m#2\u001b[0m \u001b[2mwrite the release notes\u001b[0m\n"
+      },
+      {
+       "s": "out",
+       "t": 48,
+       "d": "  ○ \u001b[2m#3\u001b[0m book the dentist\n"
+      },
+      {
+       "s": "out",
+       "t": 48,
+       "d": "  ○ \u001b[2m#4\u001b[0m call Sam --priorty high\n"
+      }
+     ],
+     "code": 0,
+     "timedOut": false,
+     "ms": 54,
+     "log": false,
+     "tty": "out"
+    }
+   ],
+   "after": [
+    {
+     "cmd": "todo lsit",
+     "chunks": [
+      {
+       "s": "err",
+       "t": 56,
+       "d": "todo: \u001b[31merror:\u001b[39m unknown command 'lsit'\n\u001b[2mhint:\u001b[22m did you mean 'list'? run 'todo --help' to see the options\n"
+      }
+     ],
+     "code": 2,
+     "timedOut": false,
+     "ms": 63,
+     "log": false,
+     "tty": "out"
+    },
+    {
+     "cmd": "echo $?",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 0,
+       "d": "2\n"
+      }
+     ]
+    },
+    {
+     "cmd": "todo add \"call Sam\" --priorty high",
+     "chunks": [
+      {
+       "s": "err",
+       "t": 53,
+       "d": "todo: \u001b[31merror:\u001b[39m unknown option '--priorty'\n\u001b[2mhint:\u001b[22m run 'todo --help' to see the options\n"
+      }
+     ],
+     "code": 2,
+     "timedOut": false,
+     "ms": 60,
+     "log": false,
+     "tty": "out"
+    },
+    {
+     "cmd": "todo list",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 49,
+       "d": "\u001b[2m#1\u001b[22m [ ] buy milk\n\u001b[2m#2\u001b[22m \u001b[32m[x]\u001b[39m \u001b[2mwrite the release notes\u001b[22m\n\u001b[2m#3\u001b[22m [ ] book the dentist\n"
+      }
+     ],
+     "code": 0,
+     "timedOut": false,
+     "ms": 55,
+     "log": false,
+     "tty": "out"
+    }
+   ]
+  },
+  {
+   "id": "pipe",
+   "title": "Piped to a file",
+   "caption": "Output saved to a file. cat -v shows the bytes that landed in it.",
+   "before": [
+    {
+     "cmd": "todo list > todos.txt",
+     "chunks": [],
+     "code": 0,
+     "timedOut": false,
+     "ms": 50,
+     "log": false,
+     "tty": null
+    },
+    {
+     "cmd": "cat -v todos.txt",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 0,
+       "d": "\u001b[1mYour todos:\u001b[0m\n  ○ \u001b[2m#1\u001b[0m buy milk\n  \u001b[32m✔\u001b[0m \u001b[2m#2\u001b[0m \u001b[2mwrite the release notes\u001b[0m\n  ○ \u001b[2m#3\u001b[0m book the dentist\n"
+      }
+     ],
+     "literal": true
+    }
+   ],
+   "after": [
+    {
+     "cmd": "todo list > todos.txt",
+     "chunks": [],
+     "code": 0,
+     "timedOut": false,
+     "ms": 56,
+     "log": false,
+     "tty": null
+    },
+    {
+     "cmd": "cat -v todos.txt",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 0,
+       "d": "#1 [ ] buy milk\n#2 [x] write the release notes\n#3 [ ] book the dentist\n"
+      }
+     ],
+     "literal": true
+    }
+   ]
+  },
+  {
+   "id": "ci",
+   "title": "CI, no TTY",
+   "caption": "In CI there is no terminal: no one can answer a prompt, and \\r does not redraw a line.",
+   "before": [
+    {
+     "cmd": "todo export out.txt",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 43,
+       "d": "\u001b[?25l"
+      },
+      {
+       "s": "out",
+       "t": 126,
+       "d": "\r⠋ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 210,
+       "d": "\r⠙ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 293,
+       "d": "\r⠹ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 377,
+       "d": "\r⠸ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 460,
+       "d": "\r⠼ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 543,
+       "d": "\r⠴ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 626,
+       "d": "\r⠦ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 710,
+       "d": "\r⠧ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 805,
+       "d": "\r⠇ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 899,
+       "d": "\r⠏ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 992,
+       "d": "\r⠋ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 1086,
+       "d": "\r⠙ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 1180,
+       "d": "\r⠹ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 1274,
+       "d": "\r⠸ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 1361,
+       "d": "\r⠼ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 1443,
+       "d": "\r⠴ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 1525,
+       "d": "\r⠦ Exporting 3 todos..."
+      },
+      {
+       "s": "out",
+       "t": 1560,
+       "d": "\r\u001b[32m✔\u001b[0m Exported 3 todos to out.txt\n\u001b[?25h"
+      }
+     ],
+     "code": 0,
+     "timedOut": false,
+     "ms": 1566,
+     "log": true,
+     "tty": null
+    },
+    {
+     "cmd": "todo clear",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 49,
+       "d": "Are you sure you want to delete ALL todos? (y/n) "
+      }
+     ],
+     "code": null,
+     "timedOut": true,
+     "ms": 4286,
+     "log": false,
+     "tty": null
+    }
+   ],
+   "after": [
+    {
+     "cmd": "todo export out.txt",
+     "chunks": [
+      {
+       "s": "err",
+       "t": 47,
+       "d": "exporting 3 todos...\n"
+      },
+      {
+       "s": "err",
+       "t": 48,
+       "d": "exported 3 todos to out.txt\n"
+      }
+     ],
+     "code": 0,
+     "timedOut": false,
+     "ms": 55,
+     "log": true,
+     "tty": null
+    },
+    {
+     "cmd": "todo clear",
+     "chunks": [
+      {
+       "s": "err",
+       "t": 45,
+       "d": "todo: error: refusing to ask \"Delete all 3 todos?\" without an interactive terminal\nhint: pass --yes to confirm\n"
+      }
+     ],
+     "code": 2,
+     "timedOut": false,
+     "ms": 52,
+     "log": false,
+     "tty": null
+    }
+   ]
+  },
+  {
+   "id": "ctrlc",
+   "title": "Ctrl-C",
+   "caption": "Pressing Ctrl-C at a confirmation. The shell must learn the command was interrupted (exit 130).",
+   "before": [
+    {
+     "cmd": "todo clear",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 44,
+       "d": "\u001b[1G"
+      },
+      {
+       "s": "out",
+       "t": 44,
+       "d": "\u001b[0J"
+      },
+      {
+       "s": "out",
+       "t": 44,
+       "d": "Are you sure you want to delete ALL todos? (y/n) "
+      },
+      {
+       "s": "out",
+       "t": 44,
+       "d": "\u001b[50G"
+      },
+      {
+       "s": "key",
+       "t": 906,
+       "d": "^C"
+      }
+     ],
+     "code": 0,
+     "timedOut": false,
+     "ms": 1214,
+     "log": false,
+     "tty": "all"
+    },
+    {
+     "cmd": "echo $?",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 0,
+       "d": "0\n"
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "cmd": "todo clear",
+     "chunks": [
+      {
+       "s": "err",
+       "t": 48,
+       "d": "\u001b[1G"
+      },
+      {
+       "s": "err",
+       "t": 48,
+       "d": "\u001b[0JDelete all 3 todos? [y/N] "
+      },
+      {
+       "s": "err",
+       "t": 48,
+       "d": "\u001b[27G"
+      },
+      {
+       "s": "key",
+       "t": 904,
+       "d": "^C"
+      },
+      {
+       "s": "err",
+       "t": 908,
+       "d": "\n"
+      }
+     ],
+     "code": 130,
+     "timedOut": false,
+     "ms": 913,
+     "log": false,
+     "tty": "all"
+    },
+    {
+     "cmd": "echo $?",
+     "chunks": [
+      {
+       "s": "out",
+       "t": 0,
+       "d": "130\n"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reports": {
+  "before": {
+   "command": [
+    "todo"
+   ],
+   "results": [
+    {
+     "id": "help-flag",
+     "rule": "--help exits 0 and prints help",
+     "fix": "Handle --help before anything else: print help and exit 0.",
+     "status": "pass",
+     "evidence": "--help: exit 0, stdout 283 B, stderr 0 B"
+    },
+    {
+     "id": "help-stdout",
+     "rule": "--help writes to stdout, not stderr",
+     "fix": "Help that was asked for is output: write it to stdout so `cmd --help | less` works.",
+     "status": "pass",
+     "evidence": "help on stdout (283 B)"
+    },
+    {
+     "id": "help-short",
+     "rule": "-h does the same as --help",
+     "fix": "Accept -h as an alias for --help. Do not use -h for anything else.",
+     "status": "fail",
+     "evidence": "-h: exit 0, stdout 312 B, stderr 0 B: \\e[31mUnknown command: -h\\e[0m"
+    },
+    {
+     "id": "help-examples",
+     "rule": "help shows at least one example",
+     "fix": "Start help with 1-3 real example invocations (\"Examples:\" or lines starting with \"$ \").",
+     "status": "warn",
+     "evidence": "no \"Examples:\" section and no \"$ command\" lines in help"
+    },
+    {
+     "id": "version-flag",
+     "rule": "--version prints a version to stdout and exits 0",
+     "fix": "Add --version: print \"name 1.2.3\" on one line to stdout, exit 0.",
+     "status": "fail",
+     "evidence": "--version: exit 0, stdout 319 B, stderr 0 B: \\e[31mUnknown command: --version\\e[0m"
+    },
+    {
+     "id": "unknown-flag",
+     "rule": "an unknown flag is rejected with a non-zero exit",
+     "fix": "Parse strictly: reject unknown options instead of ignoring them (node:util parseArgs strict, commander default, argparse, clap).",
+     "status": "fail",
+     "evidence": "--definitely-not-a-real-flag was accepted: exit 0, printed: \\e[31mUnknown command: --definitely-not-a-real-flag\\e[0m"
+    },
+    {
+     "id": "usage-exit-code",
+     "rule": "usage errors exit 2",
+     "fix": "Exit 2 for usage errors (bad flag, missing argument). Keep 1 for runtime failures.",
+     "status": "fail",
+     "evidence": "--definitely-not-a-real-flag: exit 0"
+    },
+    {
+     "id": "errors-stderr",
+     "rule": "error messages go to stderr; stdout stays empty",
+     "fix": "Write every error and warning to stderr. stdout is only for the result.",
+     "status": "fail",
+     "evidence": "--definitely-not-a-real-flag: no error reported; stdout: \\e[31mUnknown command: --definitely-not-a-real-flag\\e[0m"
+    },
+    {
+     "id": "suggest-typo",
+     "rule": "a mistyped command or flag gets a \"did you mean\"",
+     "fix": "On an unknown command or flag, suggest the nearest valid one (edit distance <= 2) and exit 2.",
+     "status": "fail",
+     "evidence": "lsit (typo of list): exit 0, printed: \\e[31mUnknown command: lsit\\e[0m"
+    },
+    {
+     "id": "no-stack-trace",
+     "rule": "expected errors print a message, not a stack trace",
+     "fix": "Catch expected errors and print one line with a hint. Show the stack only with --verbose or DEBUG=1.",
+     "status": "fail",
+     "evidence": "'remove' printed a stack trace: at remove (./examples/todo-before/cli.js:77:27)"
+    },
+    {
+     "id": "error-exit-code",
+     "rule": "output that reports an error comes with a non-zero exit",
+     "fix": "When the tool prints an error it must exit non-zero (1 for failure, 2 for usage).",
+     "status": "fail",
+     "evidence": "'--definitely-not-a-real-flag' printed \"\\e[31mUnknown command: --definitely-not-a-real-flag\\e[0m\" and exited 0"
+    },
+    {
+     "id": "no-ansi-piped",
+     "rule": "no colour codes when stdout is not a terminal",
+     "fix": "Only colour when the stream is a TTY: check process.stdout.isTTY (or use a library that does).",
+     "status": "fail",
+     "evidence": "'--help' wrote colour codes into a pipe: \\e[1mtodo\\e[0m - a tiny todo list"
+    },
+    {
+     "id": "no-color-env",
+     "rule": "NO_COLOR=1 turns colour off",
+     "fix": "Honour NO_COLOR (any non-empty value) and --no-color. See no-color.org.",
+     "status": "fail",
+     "evidence": "NO_COLOR=1 'definitely-not-a-command' still printed colour codes"
+    },
+    {
+     "id": "no-tty-no-hang",
+     "rule": "does not wait for input when stdin is not a terminal",
+     "fix": "Prompt only when stdin is a TTY. Otherwise use the flag value or fail with a message that names the flag.",
+     "status": "pass",
+     "evidence": "no arguments, stdin not a TTY: exit 0, stdout 57 B, stderr 0 B"
+    },
+    {
+     "id": "no-cr-spam",
+     "rule": "no spinner frames or cursor codes in piped output",
+     "fix": "When stderr is not a TTY, replace spinners and redrawn bars with a few plain lines.",
+     "status": "fail",
+     "evidence": "'export' wrote carriage returns or cursor codes into a pipe"
+    },
+    {
+     "id": "json-output",
+     "rule": "--json prints valid JSON on stdout",
+     "fix": "Add --json for scripts: one JSON document on stdout, no colour, no extra text.",
+     "status": "warn",
+     "evidence": "help does not mention --json"
+    },
+    {
+     "id": "destructive-guard",
+     "rule": "destructive commands need --yes/--force and offer --dry-run",
+     "fix": "Give destructive commands --dry-run, and require --yes (or --force) when there is no TTY to confirm on.",
+     "status": "fail",
+     "evidence": "'remove' has no --yes/--force in help; 'remove' has no --dry-run in help; 'clear' waited for input with no TTY; 'clear' has no --yes/--force in help; 'clear' has no --dry-run in help"
+    },
+    {
+     "id": "startup-time",
+     "rule": "prints help quickly (first output under 250 ms)",
+     "fix": "Print something within 100-250 ms: lazy-load heavy modules, avoid network calls before output.",
+     "status": "pass",
+     "evidence": "first output after 48 ms (median of 3)"
+    }
+   ],
+   "score": {
+    "passed": 4,
+    "total": 18,
+    "warned": 2,
+    "failed": 12,
+    "skipped": 0
+   }
+  },
+  "after": {
+   "command": [
+    "todo"
+   ],
+   "results": [
+    {
+     "id": "help-flag",
+     "rule": "--help exits 0 and prints help",
+     "fix": "Handle --help before anything else: print help and exit 0.",
+     "status": "pass",
+     "evidence": "--help: exit 0, stdout 1737 B, stderr 0 B"
+    },
+    {
+     "id": "help-stdout",
+     "rule": "--help writes to stdout, not stderr",
+     "fix": "Help that was asked for is output: write it to stdout so `cmd --help | less` works.",
+     "status": "pass",
+     "evidence": "help on stdout (1737 B)"
+    },
+    {
+     "id": "help-short",
+     "rule": "-h does the same as --help",
+     "fix": "Accept -h as an alias for --help. Do not use -h for anything else.",
+     "status": "pass",
+     "evidence": "-h: exit 0, stdout 1737 B, stderr 0 B"
+    },
+    {
+     "id": "help-examples",
+     "rule": "help shows at least one example",
+     "fix": "Start help with 1-3 real example invocations (\"Examples:\" or lines starting with \"$ \").",
+     "status": "pass",
+     "evidence": "help has an examples section"
+    },
+    {
+     "id": "version-flag",
+     "rule": "--version prints a version to stdout and exits 0",
+     "fix": "Add --version: print \"name 1.2.3\" on one line to stdout, exit 0.",
+     "status": "pass",
+     "evidence": "--version: todo 1.0.0"
+    },
+    {
+     "id": "unknown-flag",
+     "rule": "an unknown flag is rejected with a non-zero exit",
+     "fix": "Parse strictly: reject unknown options instead of ignoring them (node:util parseArgs strict, commander default, argparse, clap).",
+     "status": "pass",
+     "evidence": "--definitely-not-a-real-flag: exit 2: todo: error: unknown option '--definitely-not-a-real-flag'"
+    },
+    {
+     "id": "usage-exit-code",
+     "rule": "usage errors exit 2",
+     "fix": "Exit 2 for usage errors (bad flag, missing argument). Keep 1 for runtime failures.",
+     "status": "pass",
+     "evidence": "--definitely-not-a-real-flag: exit 2"
+    },
+    {
+     "id": "errors-stderr",
+     "rule": "error messages go to stderr; stdout stays empty",
+     "fix": "Write every error and warning to stderr. stdout is only for the result.",
+     "status": "pass",
+     "evidence": "error on stderr: todo: error: unknown option '--definitely-not-a-real-flag'"
+    },
+    {
+     "id": "suggest-typo",
+     "rule": "a mistyped command or flag gets a \"did you mean\"",
+     "fix": "On an unknown command or flag, suggest the nearest valid one (edit distance <= 2) and exit 2.",
+     "status": "pass",
+     "evidence": "lsit: exit 2, suggested \"list\""
+    },
+    {
+     "id": "no-stack-trace",
+     "rule": "expected errors print a message, not a stack trace",
+     "fix": "Catch expected errors and print one line with a hint. Show the stack only with --verbose or DEBUG=1.",
+     "status": "pass",
+     "evidence": "no stack traces in 5 failing runs"
+    },
+    {
+     "id": "error-exit-code",
+     "rule": "output that reports an error comes with a non-zero exit",
+     "fix": "When the tool prints an error it must exit non-zero (1 for failure, 2 for usage).",
+     "status": "pass",
+     "evidence": "definitely-not-a-command: exit 2, stdout 0 B, stderr 99 B"
+    },
+    {
+     "id": "no-ansi-piped",
+     "rule": "no colour codes when stdout is not a terminal",
+     "fix": "Only colour when the stream is a TTY: check process.stdout.isTTY (or use a library that does).",
+     "status": "pass",
+     "evidence": "no escape codes in 13 piped runs"
+    },
+    {
+     "id": "no-color-env",
+     "rule": "NO_COLOR=1 turns colour off",
+     "fix": "Honour NO_COLOR (any non-empty value) and --no-color. See no-color.org.",
+     "status": "pass",
+     "evidence": "no colour codes with NO_COLOR=1"
+    },
+    {
+     "id": "no-tty-no-hang",
+     "rule": "does not wait for input when stdin is not a terminal",
+     "fix": "Prompt only when stdin is a TTY. Otherwise use the flag value or fail with a message that names the flag.",
+     "status": "pass",
+     "evidence": "no arguments, stdin not a TTY: exit 0, stdout 0 B, stderr 49 B"
+    },
+    {
+     "id": "no-cr-spam",
+     "rule": "no spinner frames or cursor codes in piped output",
+     "fix": "When stderr is not a TTY, replace spinners and redrawn bars with a few plain lines.",
+     "status": "pass",
+     "evidence": "no carriage returns or cursor codes in 15 runs"
+    },
+    {
+     "id": "json-output",
+     "rule": "--json prints valid JSON on stdout",
+     "fix": "Add --json for scripts: one JSON document on stdout, no colour, no extra text.",
+     "status": "pass",
+     "evidence": "list --json: valid JSON (2 B)"
+    },
+    {
+     "id": "destructive-guard",
+     "rule": "destructive commands need --yes/--force and offer --dry-run",
+     "fix": "Give destructive commands --dry-run, and require --yes (or --force) when there is no TTY to confirm on.",
+     "status": "pass",
+     "evidence": "remove: exit 2, clear: exit 0; help documents --yes/--force and --dry-run"
+    },
+    {
+     "id": "startup-time",
+     "rule": "prints help quickly (first output under 250 ms)",
+     "fix": "Print something within 100-250 ms: lazy-load heavy modules, avoid network calls before output.",
+     "status": "pass",
+     "evidence": "first output after 51 ms (median of 3)"
+    }
+   ],
+   "score": {
+    "passed": 18,
+    "total": 18,
+    "warned": 0,
+    "failed": 0,
+    "skipped": 0
+   }
+  }
+ }
+}

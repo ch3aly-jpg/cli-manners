@@ -1,0 +1,19 @@
+{
+  "name": "cli-manners",
+  "version": "1.0.0",
+  "description": "Make coding agents build command-line tools that behave well in terminals, pipes and CI. An Agent Skill, a zero-dependency helper library, and a black-box checker.",
+  "type": "module",
+  "private": true,
+  "bin": { "cli-manners": "bin/cli-manners.js" },
+  "main": "src/manners.js",
+  "exports": { ".": "./src/manners.js", "./check": "./src/check.js" },
+  "files": ["bin", "src", "skills"],
+  "engines": { "node": ">=18.3" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "sync": "node scripts/sync-skill.js",
+    "check:self": "node bin/cli-manners.js check -- node bin/cli-manners.js"
+  },
+  "keywords": ["cli", "command-line", "agent-skill", "claude-code", "codex", "no-color", "exit-codes", "tty", "posix", "linter"],
+  "license": "MIT"
+}

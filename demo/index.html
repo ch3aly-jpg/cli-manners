@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cli-manners: before and after</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="The same todo CLI written the usual way and written with the cli-manners skill, replayed from real recorded runs: wrong flags, pipes, CI, Ctrl-C and --help.">
+<style>
+  :root {
+    --bg: #0d1014; --panel: #141920; --line: #252d38; --ink: #e8edf3; --dim: #9aa6b4; --faint: #6b7787;
+    --bad: #ff6b6b; --good: #4fd18b; --warn: #f2c14e; --accent: #7cc4ff;
+    --t-red: #ff7b7b; --t-green: #5fd98f; --t-yellow: #f2c14e; --t-blue: #79b8ff; --t-magenta: #d79bff; --t-cyan: #6fd6e6; --t-gray: #8b96a5;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 18px; }
+  h1 { margin: 0; font: 700 30px/1.1 var(--mono); letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  header p { margin: 0; color: var(--dim); flex: 1 1 320px; }
+  header a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  header a:hover { text-decoration: underline; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .tabs button { font: 600 14px var(--mono); color: var(--dim); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  .caption { color: var(--dim); margin: 0 0 14px; min-height: 1.45em; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .side h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+  .side h2 small { color: var(--faint); font-weight: 400; }
+  .score { margin-left: auto; font: 700 13px var(--mono); padding: 3px 9px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+  .before .score { color: var(--bad); border-color: rgba(255,107,107,.45); }
+  .after .score { color: var(--good); border-color: rgba(79,209,139,.45); }
+  .term { background: #07090c; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: #0f1318; }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: #2c3440; }
+  .bar span { margin-left: 8px; font: 12px var(--mono); color: var(--faint); }
+  .screen { height: 380px; overflow-y: auto; padding: 12px 14px; font: 13px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: #d7dde5; scrollbar-width: thin; scrollbar-color: #2c3440 transparent; }
+  .screen .ps { color: var(--good); }
+  .screen .cmd { color: #fff; }
+  .screen .note { color: var(--warn); font-style: italic; }
+  .screen .lit { color: #c9b98a; }
+  .cursor { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: text-bottom; background: #d7dde5; animation: blink 1s steps(1) infinite; }
+  .cursor.hidden { visibility: hidden; animation: none; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .b { font-weight: 700; } .d { opacity: .62; }
+  .c31 { color: var(--t-red); } .c32 { color: var(--t-green); } .c33 { color: var(--t-yellow); } .c34 { color: var(--t-blue); }
+  .c35 { color: var(--t-magenta); } .c36 { color: var(--t-cyan); } .c90 { color: var(--t-gray); }
+  .verdict { margin: 10px 2px 0; font-size: 14px; color: var(--dim); min-height: 2.9em; }
+  .verdict b { color: var(--ink); }
+  .controls { display: flex; gap: 10px; align-items: center; margin: 16px 0 0; flex-wrap: wrap; }
+  .controls button { font: 600 14px system-ui, sans-serif; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .controls button:hover { border-color: var(--accent); }
+  .controls span { color: var(--faint); font-size: 13px; }
+  section.report { margin-top: 34px; }
+  section.report h2 { font-size: 18px; margin: 0 0 6px; }
+  section.report > p { color: var(--dim); margin: 0 0 14px; }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .checks h3 { font-size: 15px; margin: 0 0 8px; }
+  .checks h3 span { color: var(--faint); font: 13px var(--mono); margin-left: 6px; }
+  .checks ol { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  .checks li { display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 7px 12px; border-top: 1px solid var(--line); font-size: 13.5px; }
+  .checks li:first-child { border-top: 0; }
+  .checks li code { font: 12.5px var(--mono); color: var(--ink); }
+  .checks li div span { display: block; color: var(--faint); font-size: 12.5px; overflow-wrap: anywhere; }
+  .pill { font: 700 11px var(--mono); text-align: center; border-radius: 5px; padding: 2px 0; align-self: start; margin-top: 1px; }
+  .pill.pass { color: #0b2817; background: var(--good); } .pill.fail { color: #2d0b0b; background: var(--bad); }
+  .pill.warn { color: #2b2207; background: var(--warn); } .pill.skip { color: var(--dim); background: #232a33; }
+  footer { margin-top: 34px; color: var(--faint); font-size: 13px; }
+  footer a { color: var(--dim); }
+  @media (max-width: 760px) {
+    .grid, .checks { grid-template-columns: 1fr; }
+    .screen { height: 320px; font-size: 12px; }
+    h1 { font-size: 26px; }
+  }
+  body.gif main { max-width: none; padding: 14px 14px 10px; }
+  body.gif header p, body.gif header a, body.gif .controls, body.gif section.report, body.gif footer { display: none; }
+  body.gif header { margin-bottom: 10px; }
+  body.gif h1 { font-size: 22px; }
+  body.gif .screen { height: 300px; font-size: 12px; }
+  body.gif .verdict { min-height: 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><span>cli</span>-manners</h1>
+    <p>One todo CLI, written the usual way (left) and with the cli-manners skill (right). Every line is replayed from a recorded run of the real code.</p>
+    <a href="https://github.com/ch3aly-jpg/cli-manners">GitHub</a>
+  </header>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <p class="caption" id="caption"></p>
+
+  <div class="grid">
+    <div class="side before">
+      <h2>Before <small>written the usual way</small><span class="score" id="score-before"></span></h2>
+      <div class="term"><div class="bar"><i></i><i></i><i></i><span id="title-before">bash</span></div><div class="screen" id="screen-before" aria-live="polite"></div></div>
+      <p class="verdict" id="verdict-before"></p>
+    </div>
+    <div class="side after">
+      <h2>After <small>same CLI, with the skill</small><span class="score" id="score-after"></span></h2>
+      <div class="term"><div class="bar"><i></i><i></i><i></i><span id="title-after">bash</span></div><div class="screen" id="screen-after" aria-live="polite"></div></div>
+      <p class="verdict" id="verdict-after"></p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="replay" type="button">Replay</button>
+    <button id="skip" type="button">Show all</button>
+    <span>Tabs: <kbd>1</kbd>-<kbd>5</kbd> or the arrow keys.</span>
+  </div>
+
+  <section class="report">
+    <h2>The checker on both</h2>
+    <p><code>npx github:ch3aly-jpg/cli-manners check -- node cli.js</code> runs 18 black-box probes with pipes, no terminal. These are its real results for the two CLIs above.</p>
+    <div class="checks"><div><h3>Before <span id="sum-before"></span></h3><ol id="checks-before"></ol></div><div><h3>After <span id="sum-after"></span></h3><ol id="checks-after"></ol></div></div>
+  </section>
+
+  <footer id="footer"></footer>
+</main>
+
+<script>
+const VERDICTS = {
+  help: {
+    before: '<b>-h is treated as an unknown command</b>, in red, then help. No examples, no --version.',
+    after: '<b>Help on stdout, exit 0</b>, examples first. Exit codes and env vars documented.',
+  },
+  typo: {
+    before: '<b>Exit 0 on a typo</b>, so scripts think it worked. The misspelt flag was saved as part of the todo text.',
+    after: '<b>Exit 2 with "did you mean"</b>. The bad flag is rejected; nothing was written.',
+  },
+  pipe: {
+    before: '<b>Colour codes and decoration end up in the file</b>, so grep and diff see garbage.',
+    after: '<b>Plain, one record per line</b>. Colour only when a person is looking.',
+  },
+  ci: {
+    before: '<b>Spinner frames flood the log</b>, then the prompt waits for an answer no one can give. The job hangs until it is killed.',
+    after: '<b>Two log lines</b>, and the prompt fails at once naming the flag to pass: exit 2.',
+  },
+  ctrlc: {
+    before: '<b>Ctrl-C reports success (exit 0)</b>, so a script carries on. The shell prompt lands mid-line.',
+    after: '<b>Exit 130</b>: the shell knows it was interrupted and stops the script.',
+  },
+}
+
+const $ = (id) => document.getElementById(id)
+const params = new URLSearchParams(location.search)
+const GIF = params.has('gif')
+if (GIF) document.body.classList.add('gif')
+let data, current = 0, runToken = 0
+
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))
+
+// A tiny terminal: SGR colours, \r, erase line, cursor show/hide. Other CSI codes are dropped.
+class Term {
+  constructor(el) { this.el = el; this.reset() }
+  reset() { this.lines = [[]]; this.style = {}; this.cursorHidden = false; this.literal = false; this.log = false; this.render() }
+  cur() { return this.lines[this.lines.length - 1] }
+  push(text, cls) {
+    for (const ch of text) {
+      if (ch === '\n') { this.lines.push([]); continue }
+      if (ch === '\r') { if (this.log) this.lines.push([]); else this.cur().length = 0; continue }
+      this.cur().push({ ch, cls: cls || this.cls() })
+    }
+  }
+  cls() { const s = this.style; return [s.b && 'b', s.d && 'd', s.c && 'c' + s.c].filter(Boolean).join(' ') }
+  sgr(params) {
+    const ps = params === '' ? [0] : params.split(';').map(Number)
+    for (const p of ps) {
+      if (p === 0) this.style = {}
+      else if (p === 1) this.style.b = true
+      else if (p === 2) this.style.d = true
+      else if (p === 22) { this.style.b = false; this.style.d = false }
+      else if (p === 39) this.style.c = null
+      else if ((p >= 30 && p <= 37) || p === 90) this.style.c = p
+    }
+  }
+  write(data) {
+    if (this.literal) { this.push(data.replace(/\x1b/g, '^['), 'lit'); return }
+    const re = /\x1b\[([0-9;?]*)([A-Za-z])/g
+    let i = 0, m
+    while ((m = re.exec(data))) {
+      this.push(data.slice(i, m.index)); i = re.lastIndex
+      const [, p, f] = m
+      if (f === 'm') this.sgr(p)
+      else if (f === 'K' && !this.log) this.cur().length = 0
+      else if (p === '?25' && f === 'l') this.cursorHidden = true
+      else if (p === '?25' && f === 'h') this.cursorHidden = false
+    }
+    this.push(data.slice(i))
+  }
+  prompt(cmd) { this.style = {}; this.push('$ ', 'ps'); this.push(cmd, 'cmd') }
+  render() {
+    let html = ''
+    this.lines.forEach((line, n) => {
+      let last = null
+      for (const { ch, cls } of line) {
+        if (cls !== last) { if (last !== null) html += '</span>'; html += `<span class="${cls}">`; last = cls }
+        html += esc(ch)
+      }
+      if (last !== null) html += '</span>'
+      if (n < this.lines.length - 1) html += '\n'
+    })
+    this.el.innerHTML = html + `<span class="cursor${this.cursorHidden ? ' hidden' : ''}"></span>`
+    this.el.scrollTop = this.el.scrollHeight
+  }
+}
+
+const sleep = (ms, token) => new Promise((r) => setTimeout(() => r(token === runToken), ms))
+
+async function play(term, steps, token, instant) {
+  term.reset()
+  for (let s = 0; s < steps.length; s++) {
+    const st = steps[s]
+    term.literal = false; term.log = Boolean(st.log)
+    if (s > 0 || true) {
+      term.style = {}; term.push('$ ', 'ps')
+      for (const ch of st.cmd) { term.push(ch, 'cmd'); if (!instant) { term.render(); if (!(await sleep(28 + Math.random() * 30, token))) return } }
+      term.push('\n'); term.render()
+      if (!instant && !(await sleep(260, token))) return
+    }
+    term.literal = Boolean(st.literal)
+    let t = 0
+    for (const c of st.chunks) {
+      const wait = Math.min(Math.max(c.t - t, 0), 700)
+      t = c.t
+      if (!instant && wait > 16) { if (!(await sleep(wait, token))) return }
+      if (c.s === 'key') { term.style = {}; term.push(c.d, 'cmd') } else term.write(c.d)
+      term.render()
+    }
+    if (st.timedOut) {
+      if (!instant) { for (let k = 1; k <= 4; k++) { if (!(await sleep(700, token))) return } }
+      term.push('\n'); term.push(`(still waiting after ${Math.round(st.ms / 1000)} s: no one can answer in CI, so the job hangs until it is killed)`, 'note')
+      term.push('\n')
+    } else if (st.tty === 'all' && term.cur().length) {
+      // the shell prompt continues on the same line when a program exits without a newline
+    }
+    const lastLine = term.cur()
+    if (lastLine.length && !st.timedOut && st.tty !== 'all') term.push('\n')
+    term.render()
+    if (!instant && !(await sleep(650, token))) return
+  }
+  term.style = {}; term.push('$ ', 'ps'); term.render()
+  return true
+}
+
+const terms = {}
+function select(i, instant = false) {
+  current = (i + data.scenarios.length) % data.scenarios.length
+  const sc = data.scenarios[current]
+  document.querySelectorAll('#tabs button').forEach((b, n) => { b.setAttribute('aria-selected', String(n === current)); b.tabIndex = n === current ? 0 : -1 })
+  $('caption').textContent = sc.caption
+  for (const side of ['before', 'after']) $('verdict-' + side).innerHTML = VERDICTS[sc.id]?.[side] || ''
+  const token = ++runToken
+  return Promise.all(['before', 'after'].map((side) => play(terms[side], sc[side], token, instant)))
+}
+
+function renderChecks(side) {
+  const r = data.reports[side]
+  $('score-' + side).textContent = `${r.score.passed}/${r.score.total} checks`
+  $('sum-' + side).textContent = `${r.score.passed}/${r.score.total} passed, ${r.score.failed} failed, ${r.score.warned} warnings`
+  $('checks-' + side).innerHTML = r.results.map((c) => `<li><span class="pill ${c.status}">${c.status.toUpperCase()}</span><div><code>${esc(c.id)}</code><span>${esc(c.status === 'pass' ? c.rule : c.evidence)}</span></div></li>`).join('')
+}
+
+async function main() {
+  try {
+    data = await (await fetch('sessions.json')).json()
+  } catch {
+    $('caption').textContent = 'Could not load sessions.json. Serve this folder over HTTP (for example: python -m http.server) and reload.'
+    return
+  }
+  terms.before = new Term($('screen-before'))
+  terms.after = new Term($('screen-after'))
+  $('tabs').innerHTML = data.scenarios.map((s, n) => `<button role="tab" type="button" aria-selected="false">${n + 1}. ${esc(s.title)}</button>`).join('')
+  document.querySelectorAll('#tabs button').forEach((b, n) => b.addEventListener('click', () => select(n)))
+  $('replay').addEventListener('click', () => select(current))
+  $('skip').addEventListener('click', () => select(current, true))
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest && e.target.closest('input,textarea')) return
+    if (e.key >= '1' && e.key <= String(data.scenarios.length)) select(Number(e.key) - 1)
+    if (e.key === 'ArrowRight') select(current + 1)
+    if (e.key === 'ArrowLeft') select(current - 1)
+  })
+  renderChecks('before'); renderChecks('after')
+  $('footer').innerHTML = `Recorded ${esc(data.recorded)} with Node ${esc(data.node)} by <a href="https://github.com/ch3aly-jpg/cli-manners/blob/main/scripts/record-demo.js">scripts/record-demo.js</a>. For the terminal scenarios the recorder marks stdout, stderr and stdin as a TTY and sends key presses as raw bytes; pipes and CI runs are real pipes.`
+  const start = data.scenarios.findIndex((s) => s.id === params.get('tab'))
+  if (GIF) {
+    window.__gifDone = false
+    for (let k = 0; k < data.scenarios.length; k++) { await select(k); await new Promise((r) => setTimeout(r, 1600)) }
+    window.__gifDone = true
+  } else select(start === -1 ? 0 : start)
+}
+main()
+</script>
+</body>
+</html>

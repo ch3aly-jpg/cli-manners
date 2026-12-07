@@ -1,0 +1,9 @@
+{
+  "name": "cli-manners",
+  "version": "1.0.0",
+  "description": "Make coding agents build command-line tools that behave well in terminals, pipes and CI: streams, exit codes, help, typos, NO_COLOR, prompts, Ctrl-C. Skill, zero-dependency helpers and a checker.",
+  "author": { "name": "ch3aly-jpg" },
+  "homepage": "https://github.com/ch3aly-jpg/cli-manners",
+  "license": "MIT",
+  "keywords": ["cli", "command-line", "exit-codes", "no-color", "tty"]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "cli-manners",
+  "owner": { "name": "ch3aly-jpg" },
+  "plugins": [
+    {
+      "name": "cli-manners",
+      "source": "./",
+      "description": "Command-line tools that behave well in terminals, pipes and CI: stdout vs stderr, exit codes, --help, did-you-mean, NO_COLOR, prompts, Ctrl-C."
+    }
+  ]
+}

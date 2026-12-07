@@ -1,0 +1,117 @@
+[
+  {
+    "task": "todo",
+    "without": {
+      "passed": 12,
+      "total": 18,
+      "warned": 4,
+      "failed": 2,
+      "skipped": 0,
+      "failedIds": [
+        "version-flag",
+        "destructive-guard"
+      ],
+      "warnedIds": [
+        "help-examples",
+        "usage-exit-code",
+        "errors-stderr",
+        "json-output"
+      ]
+    },
+    "with": {
+      "passed": 18,
+      "total": 18,
+      "warned": 0,
+      "failed": 0,
+      "skipped": 0,
+      "failedIds": [],
+      "warnedIds": []
+    }
+  },
+  {
+    "task": "renamer",
+    "without": {
+      "passed": 15,
+      "total": 17,
+      "warned": 1,
+      "failed": 1,
+      "skipped": 1,
+      "failedIds": [
+        "version-flag"
+      ],
+      "warnedIds": [
+        "json-output"
+      ]
+    },
+    "with": {
+      "passed": 16,
+      "total": 17,
+      "warned": 1,
+      "failed": 0,
+      "skipped": 1,
+      "failedIds": [],
+      "warnedIds": [
+        "json-output"
+      ]
+    }
+  },
+  {
+    "task": "json2csv",
+    "without": {
+      "passed": 13,
+      "total": 16,
+      "warned": 2,
+      "failed": 1,
+      "skipped": 2,
+      "failedIds": [
+        "version-flag"
+      ],
+      "warnedIds": [
+        "help-examples",
+        "json-output"
+      ]
+    },
+    "with": {
+      "passed": 15,
+      "total": 16,
+      "warned": 1,
+      "failed": 0,
+      "skipped": 2,
+      "failedIds": [],
+      "warnedIds": [
+        "json-output"
+      ]
+    }
+  },
+  {
+    "task": "deploy",
+    "without": {
+      "passed": 12,
+      "total": 18,
+      "warned": 5,
+      "failed": 1,
+      "skipped": 0,
+      "failedIds": [
+        "version-flag"
+      ],
+      "warnedIds": [
+        "help-examples",
+        "usage-exit-code",
+        "suggest-typo",
+        "json-output",
+        "destructive-guard"
+      ]
+    },
+    "with": {
+      "passed": 17,
+      "total": 18,
+      "warned": 1,
+      "failed": 0,
+      "skipped": 0,
+      "failedIds": [],
+      "warnedIds": [
+        "json-output"
+      ]
+    }
+  }
+]
